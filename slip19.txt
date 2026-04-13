@@ -1,0 +1,186 @@
+Q1. A) Write a program in GO language  to  illustrate  the  function 
+returning multiple values(add, subtract).
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func calc(a int, b int) (int, int) {
+	add := a + b
+	sub := a - b
+	return add, sub
+}
+
+func main() {
+	x := 10
+	y := 5
+
+	a, s := calc(x, y)
+
+	fmt.Println("Addition:", a)
+	fmt.Println("Subtraction:", s)
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+)
+
+func calc(a int, b int) (int, int) {
+	add := a + b
+	sub := a - b
+	return add, sub
+}
+
+func main() {
+	var x, y int
+
+	fmt.Print("Enter first number: ")
+	fmt.Scan(&x)
+
+	fmt.Print("Enter second number: ")
+	fmt.Scan(&y)
+
+	a, s := calc(x, y)
+
+	fmt.Println("Addition:", a)
+	fmt.Println("Subtraction:", s)
+}
+
+
+OR
+
+
+B) Write a program in the GO language program to open a file in 
+READ only mode. 
+
+
+Create txt file and write some content and save in the same file
+
+A1
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	file, err := os.Open("data.txt")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	defer file.Close()
+
+	fmt.Println("File opened in read-only mode")
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	var filename string
+
+	fmt.Print("Enter file name: ")
+	fmt.Scan(&filename)
+
+	file, err := os.Open(filename)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	defer file.Close()
+
+	fmt.Println("File opened in read-only mode")
+}
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output. 
+d. Write down the Result and Conclusion. 
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + Temperature Sensor + Buzzer)
+Block Diagram (Write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → Buzzer (Output)
+Pin Connections (Pin Diagram in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V (Arduino)
+GND → GND (Arduino)
+OUT → A0 (Analog Pin)
+Buzzer:
+Positive (+) → Pin 8
+Negative (-) → GND
+Working:
+Temperature sensor senses temperature and sends signal to Arduino.
+Arduino reads the input value.
+If temperature exceeds a set limit → buzzer turns ON.
+Otherwise → buzzer remains OFF.
+
+(b) Program to Turn ON/OFF Buzzer
+(Arduino C Code)
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // OFF
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)   # ON
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)  # OFF
+    time.sleep(1)
+
+(c) Observations
+Buzzer produces sound when signal is HIGH.
+Buzzer stops when signal is LOW.
+Sensor provides input to the controller.
+Output changes according to program logic.
+System responds correctly to input conditions.
+
+(d) Result and Conclusion
+Result:
+The buzzer was successfully controlled using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with sensors and actuators easily.
+GPIO pins are used to control external devices.
+This experiment demonstrates basic embedded system functionality.

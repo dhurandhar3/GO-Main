@@ -1,0 +1,205 @@
+Q1. A) Write a program in Go language to add or append content at the 
+end of a text file.
+
+
+Create a text file and write some content in it like "hello my name is..."
+
+A1
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	file, _ := os.OpenFile("data.txt", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	defer file.Close()
+
+	file.WriteString("Hello, this is appended text\n")
+
+	fmt.Println("Content appended successfully")
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	var text string
+
+	fmt.Print("Enter text to append: ")
+	fmt.Scanln(&text)
+
+	file, _ := os.OpenFile("data.txt", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	defer file.Close()
+
+	file.WriteString(text + "\n")
+
+	fmt.Println("Content appended successfully")
+}
+
+
+OR
+
+
+B) Write a program in Go language how to create a channel and 
+illustrate how to close a channel using for range loop and close 
+function.
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	ch := make(chan int)
+
+	go func() {
+		for i := 1; i <= 5; i++ {
+			ch <- i
+		}
+		close(ch)
+	}()
+
+	for val := range ch {
+		fmt.Println(val)
+	}
+
+	fmt.Println("Channel closed")
+}
+
+
+A2 UD
+
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of values: ")
+	fmt.Scan(&n)
+
+	ch := make(chan int)
+
+	go func() {
+		for i := 1; i <= n; i++ {
+			ch <- i
+		}
+		close(ch)
+	}()
+
+	for val := range ch {
+		fmt.Println(val)
+	}
+
+	fmt.Println("Channel closed")
+}
+
+
+✅ Sample Output:
+Enter number of values: 5
+1
+2
+3
+4
+5
+Channel closed
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output. 
+d. Write down the Result and Conclusion. 
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + Temperature Sensor + 2 LEDs)
+Block Diagram (Write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → LED1 & LED2 (Output)
+Pin Connections (Pin Diagram in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V (Arduino)
+GND → GND (Arduino)
+OUT → A0 (Analog Pin)
+LED1:
+Anode (+) → Pin 8 through resistor
+Cathode (-) → GND
+LED2:
+Anode (+) → Pin 9 through resistor
+Cathode (-) → GND
+Working:
+Temperature sensor senses temperature and sends signal to Arduino.
+Arduino reads the value from sensor.
+If temperature is high → LED1 ON, LED2 OFF.
+If temperature is normal → LED1 OFF, LED2 ON.
+
+(b) Program to Toggle Two LEDs
+(Arduino C Code)
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+(c) Observations
+LEDs glow alternately during execution.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+Sensor provides input signal to the system.
+Output changes according to input and program logic.
+
+(d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Arduino/Raspberry Pi can control multiple output devices easily.
+GPIO pins help in interfacing input and output components.
+This experiment demonstrates basic embedded system working.

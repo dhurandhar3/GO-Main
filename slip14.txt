@@ -1,0 +1,230 @@
+Q1. A) Write a program in GO language to demonstrate working of slices 
+(like append, remove, copy etc.) 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	s := []int{10, 20, 30}
+
+	fmt.Println("Original slice:", s)
+
+	s = append(s, 40, 50)
+	fmt.Println("After append:", s)
+
+	index := 2
+	s = append(s[:index], s[index+1:]...)
+	fmt.Println("After remove:", s)
+
+	dest := make([]int, len(s))
+	copy(dest, s)
+	fmt.Println("Copied slice:", dest)
+}
+
+
+
+A2(user defined)
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var n, val, index int
+
+	fmt.Print("Enter number of elements: ")
+	fmt.Scan(&n)
+
+	s := make([]int, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Print("Enter value: ")
+		fmt.Scan(&s[i])
+	}
+
+	fmt.Println("Original slice:", s)
+
+	fmt.Print("Enter value to append: ")
+	fmt.Scan(&val)
+	s = append(s, val)
+
+	fmt.Println("After append:", s)
+
+	fmt.Print("Enter index to remove: ")
+	fmt.Scan(&index)
+
+	s = append(s[:index], s[index+1:]...)
+	fmt.Println("After remove:", s)
+
+	dest := make([]int, len(s))
+	copy(dest, s)
+
+	fmt.Println("Copied slice:", dest)
+}
+
+
+
+OR 
+
+
+
+B) Write a program in GO language using go routine and channel that 
+will print the sum of the squares and cubes of the individual digits 
+of a number. Example if number is 123 then 
+squares = (1 * 1) + (2 * 2) + (3 * 3) 
+cubes = (1 * 1 * 1) + (2 * 2 * 2) + (3 * 3 * 3). 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	num := 123
+
+	squareCh := make(chan int)
+	cubeCh := make(chan int)
+
+	go func(n int) {
+		sum := 0
+		for n > 0 {
+			d := n % 10
+			sum += d * d
+			n /= 10
+		}
+		squareCh <- sum
+	}(num)
+
+	go func(n int) {
+		sum := 0
+		for n > 0 {
+			d := n % 10
+			sum += d * d * d
+			n /= 10
+		}
+		cubeCh <- sum
+	}(num)
+
+	fmt.Println("Sum of squares:", <-squareCh)
+	fmt.Println("Sum of cubes:", <-cubeCh)
+}
+
+
+A2 user defined
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var num int
+
+	fmt.Print("Enter a number: ")
+	fmt.Scan(&num)
+
+	squareCh := make(chan int)
+	cubeCh := make(chan int)
+
+	go func(n int) {
+		sum := 0
+		for n > 0 {
+			d := n % 10
+			sum += d * d
+			n /= 10
+		}
+		squareCh <- sum
+	}(num)
+
+	go func(n int) {
+		sum := 0
+		for n > 0 {
+			d := n % 10
+			sum += d * d * d
+			n /= 10
+		}
+		cubeCh <- sum
+	}(num)
+
+	sq := <-squareCh
+	cb := <-cubeCh
+
+	fmt.Println("Sum of squares:", sq)
+	fmt.Println("Sum of cubes:", cb)
+}
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+(a) Block Diagram (Arduino Uno + IR Sensor + Buzzer)
+Explanation (Write in exam):
+Arduino Uno is the main controller.
+IR Sensor detects object (input).
+Buzzer gives sound (output).
+When object is detected → buzzer turns ON.
+When no object → buzzer remains OFF.
+
+(b) Program to Turn ON/OFF Buzzer
+(Arduino C Code)
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // Buzzer ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // Buzzer OFF
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)   # ON
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)  # OFF
+    time.sleep(1)
+
+(c) Observations (Write in points)
+Buzzer produces sound when signal is HIGH.
+Buzzer stops when signal is LOW.
+Output changes according to program logic.
+IR sensor detects object presence.
+System responds immediately to input changes.
+
+(d) Result and Conclusion
+Result:
+The buzzer was successfully controlled using Arduino/Raspberry Pi.
+Conclusion:
+Microcontroller can interface with sensors and actuators easily.
+Digital output pins help control devices like buzzer.
+This experiment demonstrates basic embedded system operation.
+

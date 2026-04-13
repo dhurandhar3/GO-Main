@@ -1,0 +1,176 @@
+ A) Write a program in GO language program to create Text file [
+
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	var filename string
+
+	fmt.Print("Enter file name: ")
+	fmt.Scan(&filename)
+
+	file, err := os.Create(filename)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	defer file.Close()
+
+	fmt.Println("File created successfully")
+}
+
+output
+Enter file name: test.txt
+File created successfully
+
+folder structure
+myprogram/
+│
+└── main.go
+
+B) Write a program in GO language to accept n records of employee 
+information (eno,ename,salary) and display records of employees 
+having minimum salary. 
+
+package main
+
+import "fmt"
+
+type Employee struct {
+	eno    int
+	ename  string
+	salary float64
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of employees: ")
+	fmt.Scan(&n)
+
+	emp := make([]Employee, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Println("Enter details of employee", i+1)
+		fmt.Scan(&emp[i].eno, &emp[i].ename, &emp[i].salary)
+	}
+
+	min := emp[0].salary
+
+	for i := 1; i < n; i++ {
+		if emp[i].salary < min {
+			min = emp[i].salary
+		}
+	}
+
+	fmt.Println("Employee(s) with minimum salary:")
+
+	for i := 0; i < n; i++ {
+		if emp[i].salary == min {
+			fmt.Println(emp[i].eno, emp[i].ename, emp[i].salary)
+		}
+	}
+}
+
+output
+Enter number of employees: 2
+Enter details of employee 1
+1 Amit 25000
+Enter details of employee 2
+2 Rahul 20000
+Employee(s) with minimum salary:
+2 Rahul 20000
+
+go run filename.go
+
+a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to blink LED. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+Block Diagram (write like this):
+IR Sensor (Input) → Arduino Uno (Controller) → LED (Output)
+
+
+Pin Connections (in words):
+IR Sensor:
+VCC → 5V
+GND → GND
+OUT → Digital Pin 2
+LED:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+Working:
+IR sensor detects object and sends signal to Arduino.
+Arduino reads the input signal.
+If object is detected → LED turns ON.
+If no object → LED remains OFF.
+Q2 (b) Program to Blink LED
+(Arduino C/C++ Code)
+
+
+int led = 8;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led, HIGH); // LED ON
+  delay(1000);
+
+  digitalWrite(led, LOW);  // LED OFF
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Code)
+
+
+import RPi.GPIO as GPIO
+import time
+
+led = 17
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led, GPIO.OUT)
+
+while True:
+    GPIO.output(led, True)
+    time.sleep(1)
+
+    GPIO.output(led, False)
+    time.sleep(1)
+
+
+Q2 (c) Observations (Input & Output)
+IR sensor provides input signal to Arduino.
+LED glows when output signal is HIGH.
+LED turns OFF when output signal is LOW.
+System responds according to input condition.
+Output changes based on program logic.
+
+Q2 (d) Result and Conclusion
+Result:
+LED was successfully blinked using the program.
+Conclusion:
+Arduino/Raspberry Pi can easily interface with sensors and output devices.
+GPIO pins are used to control external hardware.
+This experiment demonstrates basic embedded system operation.
+
+✅ Exam Tip (important 🔥)
+
+If examiner changes option:
+
+Temperature Sensor → write “measures temperature”
+Camera → write “captures image input”
+👉 Same format works for all ✔️

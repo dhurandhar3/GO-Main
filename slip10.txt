@@ -1,0 +1,138 @@
+Q1.    A)     Write a program in GO language to create an interface and display 
+its values with the help of type assertion.
+
+package main
+
+import "fmt"
+
+func main() {
+	var i interface{}
+
+	i = 100
+	val1 := i.(int)
+	fmt.Println("Integer value:", val1)
+
+	i = "Go Language"
+	val2 := i.(string)
+	fmt.Println("String value:", val2)
+
+	i = 3.14
+	val3 := i.(float64)
+	fmt.Println("Float value:", val3)
+}
+
+output
+Integer value: 100
+String value: Go Language
+Float value: 3.14
+
+B) Write a program in GO language to read and write Fibonacci 
+series to the using channel. 
+
+package main
+
+import "fmt"
+
+func fibonacci(n int, ch chan int) {
+	a, b := 0, 1
+	for i := 0; i < n; i++ {
+		ch <- a
+		a, b = b, a+b
+	}
+	close(ch)
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of terms: ")
+	fmt.Scan(&n)
+
+	ch := make(chan int)
+
+	go fibonacci(n, ch)
+
+	fmt.Println("Fibonacci Series:")
+
+	for val := range ch {
+		fmt.Print(val, " ")
+	}
+}
+
+output
+Enter number of terms: 5
+Fibonacci Series:
+0 1 1 2 3
+
+a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+Block Diagram (write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → Buzzer (Output)
+
+Pin Connections (in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V
+GND → GND
+OUT → A0 (Analog Pin)
+Buzzer:
+Positive (+) → Pin 8
+Negative (–) → GND
+Working:
+Temperature sensor measures temperature and sends signal to Arduino.
+Arduino reads the input value.
+If temperature exceeds a set limit → buzzer turns ON.
+Otherwise → buzzer remains OFF.
+Q2 (b) Program to Turn ON/OFF Buzzer
+(Arduino C/C++ Code)
+
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // OFF
+  delay(1000);
+}
+
+(Python – Raspberry Pi Code)
+
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)
+    time.sleep(1)
+
+Q2 (c) Observations (Input & Output)
+Temperature sensor provides input signal to the controller.
+Buzzer produces sound when output signal is HIGH.
+Buzzer stops when output signal is LOW.
+Output changes according to input conditions.
+System responds correctly to programmed logic.
+Q2 (d) Result and Conclusion
+Result:
+Buzzer was successfully turned ON and OFF using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with sensors and output devices easily.
+GPIO pins help in controlling external hardware.
+This experiment demonstrates basic embedded system and IoT concepts.

@@ -1,0 +1,168 @@
+ 
+Q1. A) Write a program in GO language to accept user choice and print answers 
+using arithmetic operators. 
+ [20 Marks]
+
+
+package main
+
+import "fmt"
+
+func main() {
+	var a, b int
+	var choice int
+
+	fmt.Print("Enter two numbers: ")
+	fmt.Scan(&a, &b)
+
+	fmt.Println("1.Addition 2.Subtraction 3.Multiplication 4.Division")
+	fmt.Print("Enter choice: ")
+	fmt.Scan(&choice)
+
+	switch choice {
+	case 1:
+		fmt.Println("Result =", a+b)
+	case 2:
+		fmt.Println("Result =", a-b)
+	case 3:
+		fmt.Println("Result =", a*b)
+	case 4:
+		if b != 0 {
+			fmt.Println("Result =", a/b)
+		} else {
+			fmt.Println("Division not possible")
+		}
+	default:
+		fmt.Println("Invalid choice")
+	}
+}
+
+B) Write a program in GO language to accept n student details like roll_no, 
+stud_name, mark1,mark2, mark3. Calculate the total and average of 
+marks using structure. 
+
+package main
+
+import "fmt"
+
+type Student struct {
+	roll_no   int
+	stud_name string
+	mark1     int
+	mark2     int
+	mark3     int
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of students: ")
+	fmt.Scan(&n)
+
+	students := make([]Student, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Println("Enter details of student", i+1)
+		fmt.Scan(&students[i].roll_no, &students[i].stud_name, &students[i].mark1, &students[i].mark2, &students[i].mark3)
+	}
+
+	fmt.Println("Roll No  Name  Total  Average")
+
+	for i := 0; i < n; i++ {
+		total := students[i].mark1 + students[i].mark2 + students[i].mark3
+		avg := float64(total) / 3
+
+		fmt.Println(students[i].roll_no, students[i].stud_name, total, avg)
+	}
+} 
+ 
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface device 
+and respective interface programming option) 
+b. WAP in python/C++ language to blink LED. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + IR Sensor + LED)
+Block Diagram:
+IR Sensor → Arduino Uno → LED
+
+Pin Connections:
+IR Sensor:
+
+VCC → 5V (Arduino)
+
+GND → GND (Arduino)
+
+OUT → Digital Pin 2
+
+LED:
+
+Positive (+) → Pin 13
+
+Negative (-) → GND (through resistor)
+
+Working:
+IR sensor detects object and gives digital signal
+
+Arduino reads signal from pin 2
+
+If object detected → LED ON
+
+If no object → LED OFF
+
+(b) Program to Blink LED (Arduino C++)
+
+
+void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}
+
+
+Alternative Code (Python – Raspberry Pi)
+
+import RPi.GPIO as GPIO
+import time
+
+led = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led, GPIO.OUT)
+
+while True:
+    GPIO.output(led, True)
+    time.sleep(1)
+    GPIO.output(led, False)
+    time.sleep(1)
+
+(c) Observations
+IR sensor detects object presence
+
+LED glows when signal is HIGH
+
+LED turns OFF when no object is detected
+
+Output changes based on input
+
+(d) Result and Conclusion
+Result:
+LED blinking and IR sensor interfacing executed successfully.
+
+Conclusion:
+Arduino Uno can interface with input devices (IR sensor) and control output devices (LED) using digital signals.
+
+

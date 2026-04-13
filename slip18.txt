@@ -1,0 +1,189 @@
+Q1. A) Write a program in GO language to print a multiplication table of 
+number using function. 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func table(n int) {
+	for i := 1; i <= 10; i++ {
+		fmt.Println(n, "x", i, "=", n*i)
+	}
+}
+
+func main() {
+	num := 5
+	table(num)
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+)
+
+func table(n int) {
+	for i := 1; i <= 10; i++ {
+		fmt.Println(n, "x", i, "=", n*i)
+	}
+}
+
+func main() {
+	var num int
+
+	fmt.Print("Enter a number: ")
+	fmt.Scan(&num)
+
+	table(num)
+}
+
+
+OR
+
+
+B) Write a program in GO language using a user defined package 
+calculator that performs one calculator operation as per the user's 
+choice. 
+
+
+📂 File Structure
+project/
+│
+├── main.go
+└── calculator/
+    └── calculator.go
+
+
+✅ calculator/calculator.go
+package calculator
+
+func Add(a float64, b float64) float64 {
+	return a + b
+}
+
+func Sub(a float64, b float64) float64 {
+	return a - b
+}
+
+func Mul(a float64, b float64) float64 {
+	return a * b
+}
+
+func Div(a float64, b float64) float64 {
+	return a / b
+}
+
+
+✅ main.go
+package main
+import (
+	"fmt"
+	"project/calculator"
+)
+
+func main() {
+	var choice int
+	var a, b float64
+
+	fmt.Println("1. Add")
+	fmt.Println("2. Subtract")
+	fmt.Println("3. Multiply")
+	fmt.Println("4. Divide")
+
+	fmt.Print("Enter choice: ")
+	fmt.Scan(&choice)
+
+	fmt.Print("Enter two numbers: ")
+	fmt.Scan(&a, &b)
+
+
+✅ Sample Output
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+Enter choice: 1
+Enter two numbers: 10 5
+Result: 15
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + IR Sensor + Buzzer)
+Block Diagram (Write like this):
+IR Sensor (Input) → Arduino Uno (Controller) → Buzzer (Output)
+Pin Connections (Pin Diagram in words):
+IR Sensor:
+VCC → 5V (Arduino)
+GND → GND (Arduino)
+OUT → Digital Pin 2
+Buzzer:
+Positive (+) → Pin 8
+Negative (-) → GND
+Working:
+IR sensor detects object and sends signal to Arduino.
+Arduino reads the input signal.
+If object detected → buzzer turns ON.
+If no object → buzzer remains OFF.
+
+(b) Program to Turn ON/OFF Buzzer
+(Arduino C Code)
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // OFF
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)   # ON
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)  # OFF
+    time.sleep(1)
+
+(c) Observations
+Buzzer produces sound when signal is HIGH.
+Buzzer stops when signal is LOW.
+IR sensor detects presence of object.
+Output changes based on input signal.
+System works according to program logic.
+
+(d) Result and Conclusion
+Result:
+Buzzer was successfully turned ON and OFF using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with sensors and output devices.
+GPIO pins are used to control external hardware.
+This experiment demonstrates basic embedded system operation.

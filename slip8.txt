@@ -1,0 +1,207 @@
+ A)    Write a program in GO language to accept the book details such 
+as BookID, Title, Author, Price. Read and display the details of 
+‘n’ number of books
+
+package main
+
+import "fmt"
+
+type Book struct {
+	BookID int
+	Title  string
+	Author string
+	Price  float64
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of books: ")
+	fmt.Scan(&n)
+
+	books := make([]Book, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Println("Enter details of book", i+1)
+
+		fmt.Print("BookID: ")
+		fmt.Scan(&books[i].BookID)
+
+		fmt.Print("Title: ")
+		fmt.Scan(&books[i].Title)
+
+		fmt.Print("Author: ")
+		fmt.Scan(&books[i].Author)
+
+		fmt.Print("Price: ")
+		fmt.Scan(&books[i].Price)
+	}
+
+	fmt.Println("\nBook Details:")
+
+	for i := 0; i < n; i++ {
+		fmt.Println(books[i].BookID, books[i].Title, books[i].Author, books[i].Price)
+	}
+}
+
+output
+Enter number of books: 2
+
+Enter details of book 1
+BookID: 101
+Title: Go
+Author: John
+Price: 500
+
+Enter details of book 2
+BookID: 102
+Title: C
+Author: Ram
+Price: 300
+
+Book Details:
+101 Go John 500
+102 C Ram 300
+
+B) Write a program in GO language to create an interface shape that 
+includes area and perimeter. Implements these methods in circle 
+and rectangle type. 
+
+package main
+
+import "fmt"
+
+type Shape interface {
+	area() float64
+	perimeter() float64
+}
+
+type Circle struct {
+	radius float64
+}
+
+type Rectangle struct {
+	length float64
+	width  float64
+}
+
+func (c Circle) area() float64 {
+	return 3.14 * c.radius * c.radius
+}
+
+func (c Circle) perimeter() float64 {
+	return 2 * 3.14 * c.radius
+}
+
+func (r Rectangle) area() float64 {
+	return r.length * r.width
+}
+
+func (r Rectangle) perimeter() float64 {
+	return 2 * (r.length + r.width)
+}
+
+func main() {
+	var r float64
+	var l, w float64
+
+	fmt.Print("Enter radius of circle: ")
+	fmt.Scan(&r)
+
+	c := Circle{r}
+
+	fmt.Println("Circle Area:", c.area())
+	fmt.Println("Circle Perimeter:", c.perimeter())
+
+	fmt.Print("Enter length and width of rectangle: ")
+	fmt.Scan(&l, &w)
+
+	rec := Rectangle{l, w}
+
+	fmt.Println("Rectangle Area:", rec.area())
+	fmt.Println("Rectangle Perimeter:", rec.perimeter())
+}
+
+output
+Enter radius of circle: 2
+Circle Area: 12.56
+Circle Perimeter: 12.56
+Enter length and width of rectangle: 4 5
+Rectangle Area: 20
+Rectangle Perimeter: 18
+
+a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to blink LED. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+Block Diagram (write like this):
+IR Sensor (Input) → Arduino Uno (Controller) → LED (Output)
+
+Pin Connections (in words):
+IR Sensor:
+VCC → 5V
+GND → GND
+OUT → Digital Pin 2
+LED:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+Working:
+IR sensor detects object and sends signal to Arduino.
+Arduino reads the input signal.
+If object is detected → LED turns ON.
+If no object → LED remains OFF.
+Q2 (b) Program to Blink LED
+(Arduino C/C++ Code)
+
+
+int led = 8;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led, HIGH); // LED ON
+  delay(1000);
+
+  digitalWrite(led, LOW);  // LED OFF
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Code)
+
+import RPi.GPIO as GPIO
+import time
+
+led = 17
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led, GPIO.OUT)
+
+while True:
+    GPIO.output(led, True)
+    time.sleep(1)
+
+    GPIO.output(led, False)
+    time.sleep(1)
+
+Q2 (c) Observations (Input & Output)
+IR sensor provides input signal to the system.
+LED turns ON when signal is HIGH.
+LED turns OFF when signal is LOW.
+LED blinks continuously due to delay.
+System works as per programmed logic.
+Q2 (d) Result and Conclusion
+Result:
+LED was successfully blinked using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with input and output devices easily.
+GPIO pins help control hardware components.
+This experiment demonstrates basic embedded system working.

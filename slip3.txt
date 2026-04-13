@@ -1,0 +1,166 @@
+Q1. A) Write a program in the GO language using function to check 
+whether accepts number is palindrome or not.
+
+package main
+
+import "fmt"
+
+func checkPalindrome(n int) {
+	var rem, rev, temp int
+
+	temp = n
+
+	for n > 0 {
+		rem = n % 10
+		rev = rev*10 + rem
+		n = n / 10
+	}
+
+	if temp == rev {
+		fmt.Println("Number is Palindrome")
+	} else {
+		fmt.Println("Number is Not Palindrome")
+	}
+}
+
+func main() {
+	var num int
+
+	fmt.Print("Enter number: ")
+	fmt.Scan(&num)
+
+	checkPalindrome(num)
+}
+
+B) Write a Program in GO language to accept n records of employee 
+information (eno,ename,salary) and display record of employees 
+having maximum salary. 
+
+package main
+
+import "fmt"
+
+type Employee struct {
+	eno    int
+	ename  string
+	salary float64
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of employees: ")
+	fmt.Scan(&n)
+
+	emp := make([]Employee, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Println("Enter details of employee", i+1)
+		fmt.Scan(&emp[i].eno, &emp[i].ename, &emp[i].salary)
+	}
+
+	max := emp[0].salary
+
+	for i := 1; i < n; i++ {
+		if emp[i].salary > max {
+			max = emp[i].salary
+		}
+	}
+
+	fmt.Println("Employee(s) with maximum salary:")
+
+	for i := 0; i < n; i++ {
+		if emp[i].salary == max {
+			fmt.Println(emp[i].eno, emp[i].ename, emp[i].salary)
+		}
+	}
+}
+
+output
+Enter number of employees: 2
+Enter details of employee 1
+1 Amit 25000
+Enter details of employee 2
+2 Rahul 30000
+Employee(s) with maximum salary:
+2 Rahul 30000
+
+
+a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to blink LED. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+Block Diagram (write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → LED (Output)
+
+Pin Connections (in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V
+GND → GND
+OUT → A0 (Analog Pin)
+LED:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+
+Working:
+Temperature sensor measures temperature and sends signal to Arduino.
+Arduino reads the value.
+If temperature exceeds a set limit → LED turns ON.
+Otherwise → LED remains OFF.
+
+Q2 (b) Program to Blink LED
+(Arduino C/C++ Code)
+
+
+int led = 8;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(led, LOW);  // OFF
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Code)
+import RPi.GPIO as GPIO
+import time
+
+led = 17
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led, GPIO.OUT)
+
+while True:
+    GPIO.output(led, True)
+    time.sleep(1)
+
+    GPIO.output(led, False)
+    time.sleep(1)
+
+
+Q2 (c) Observations (Input & Output)
+Sensor provides input signal to Arduino.
+Arduino processes input data.
+LED glows when output is HIGH.
+LED turns OFF when output is LOW.
+System works according to programmed conditions.
+
+Q2 (d) Result and Conclusion
+Result:
+LED was successfully blinked using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with sensors and output devices.
+GPIO pins help control hardware components.
+This experiment demonstrates basic embedded system operation.

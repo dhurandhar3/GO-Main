@@ -1,0 +1,182 @@
+Q1. A) Write a program in GO language using a function to check 
+whether the accepted number is palindrome or not.
+
+package main
+
+import "fmt"
+
+func isPalindrome(n int) bool {
+	var rem, rev, temp int
+
+	temp = n
+
+	for n > 0 {
+		rem = n % 10
+		rev = rev*10 + rem
+		n = n / 10
+	}
+
+	if temp == rev {
+		return true
+	}
+	return false
+}
+
+func main() {
+	var num int
+
+	fmt.Print("Enter number: ")
+	fmt.Scan(&num)
+
+	if isPalindrome(num) {
+		fmt.Println("Number is Palindrome")
+	} else {
+		fmt.Println("Number is Not Palindrome")
+	}
+}
+
+output
+Enter number: 121
+Number is Palindrome
+
+B) Write a program in GO language to create an interface shape that 
+includes area and volume. Implements these methods in square 
+and rectangle type.
+
+package main
+
+import "fmt"
+
+type Shape interface {
+	area() float64
+	volume() float64
+}
+
+type Square struct {
+	side float64
+}
+
+type Rectangle struct {
+	length float64
+	width  float64
+	height float64
+}
+
+func (s Square) area() float64 {
+	return s.side * s.side
+}
+
+func (s Square) volume() float64 {
+	return s.side * s.side * s.side
+}
+
+func (r Rectangle) area() float64 {
+	return r.length * r.width
+}
+
+func (r Rectangle) volume() float64 {
+	return r.length * r.width * r.height
+}
+
+func main() {
+	var side float64
+	var l, w, h float64
+
+	fmt.Print("Enter side of square: ")
+	fmt.Scan(&side)
+
+	sq := Square{side}
+
+	fmt.Println("Square Area:", sq.area())
+	fmt.Println("Square Volume:", sq.volume())
+
+	fmt.Print("Enter length, width and height of rectangle: ")
+	fmt.Scan(&l, &w, &h)
+
+	rec := Rectangle{l, w, h}
+
+	fmt.Println("Rectangle Area:", rec.area())
+	fmt.Println("Rectangle Volume:", rec.volume())
+}
+
+output
+Enter side of square: 2
+Square Area: 4
+Square Volume: 8
+Enter length, width and height of rectangle: 2 3 4
+Rectangle Area: 6
+Rectangle Volume: 24
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to blink LED. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+Block Diagram (write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → LED (Output)
+
+Pin Connections (in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V
+GND → GND
+OUT → A0 (Analog Pin)
+LED:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+Working:
+Temperature sensor senses temperature and gives signal to Arduino.
+Arduino reads the input value.
+If temperature exceeds set value → LED turns ON.
+Otherwise → LED remains OFF.
+Q2 (b) Program to Blink LED
+(Arduino C/C++ Code)
+
+int led = 8;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led, HIGH); // LED ON
+  delay(1000);
+
+  digitalWrite(led, LOW);  // LED OFF
+  delay(1000);
+}
+
+(Python – Raspberry Pi Code)
+
+import RPi.GPIO as GPIO
+import time
+
+led = 17
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led, GPIO.OUT)
+
+while True:
+    GPIO.output(led, True)
+    time.sleep(1)
+
+    GPIO.output(led, False)
+    time.sleep(1)
+
+Q2 (c) Observations (Input & Output)
+Sensor provides input signal to Arduino.
+LED turns ON when output is HIGH.
+LED turns OFF when output is LOW.
+LED blinks continuously due to delay.
+System responds according to program logic.
+
+Q2 (d) Result and Conclusion
+Result:
+LED was successfully blinked using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with sensors and output devices.
+GPIO pins are used to control hardware components.
+This experiment demonstrates basic embedded system operation.

@@ -1,0 +1,204 @@
+Q1. A)  Write a program in GO language to illustrate the concept of 
+returning multiple values from a function. ( Add, Subtract, 
+Multiply, Divide)
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func calc(a float64, b float64) (float64, float64, float64, float64) {
+	add := a + b
+	sub := a - b
+	mul := a * b
+	div := a / b
+	return add, sub, mul, div
+}
+
+func main() {
+	x := 10.0
+	y := 5.0
+
+	a, s, m, d := calc(x, y)
+
+	fmt.Println("Addition:", a)
+	fmt.Println("Subtraction:", s)
+	fmt.Println("Multiplication:", m)
+	fmt.Println("Division:", d)
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+)
+
+func calc(a float64, b float64) (float64, float64, float64, float64) {
+	add := a + b
+	sub := a - b
+	mul := a * b
+	div := a / b
+	return add, sub, mul, div
+}
+
+func main() {
+	var x, y float64
+
+	fmt.Print("Enter first number: ")
+	fmt.Scan(&x)
+
+	fmt.Print("Enter second number: ")
+	fmt.Scan(&y)
+
+	a, s, m, d := calc(x, y)
+
+	fmt.Println("Addition:", a)
+	fmt.Println("Subtraction:", s)
+	fmt.Println("Multiplication:", m)
+	fmt.Println("Division:", d)
+}
+
+
+
+OR
+
+
+
+B) Write a program in GO language to add or append content at the 
+end of a text file
+
+Create a text file and write some content in it like "hello my name is..."
+
+A1
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	file, _ := os.OpenFile("data.txt", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	defer file.Close()
+
+	file.WriteString("Hello, this is appended text\n")
+
+	fmt.Println("Content appended successfully")
+}
+
+
+A2 UD
+
+package main
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	var text string
+
+	fmt.Print("Enter text to append: ")
+	fmt.Scanln(&text)
+
+	file, _ := os.OpenFile("data.txt", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	defer file.Close()
+
+	file.WriteString(text + "\n")
+
+	fmt.Println("Content appended successfully")
+}
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + IR Sensor + 2 LEDs)
+Block Diagram (Write like this):
+IR Sensor (Input) → Arduino Uno (Controller) → LED1 & LED2 (Output)
+Pin Connections (Pin Diagram in words):
+IR Sensor:
+VCC → 5V (Arduino)
+GND → GND (Arduino)
+OUT → Digital Pin 2
+LED1:
+Anode (+) → Pin 8 through resistor
+Cathode (-) → GND
+LED2:
+Anode (+) → Pin 9 through resistor
+Cathode (-) → GND
+Working:
+IR sensor detects object and sends signal to Arduino.
+Arduino processes the signal.
+If object detected → LED1 ON, LED2 OFF
+If no object → LED1 OFF, LED2 ON
+
+(b) Program to Toggle Two LEDs
+(Arduino C Code)
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+(c) Observations
+LEDs glow alternately during execution.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+IR sensor provides input signal to the system.
+Output changes according to program logic.
+
+(d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Arduino/Raspberry Pi can control multiple output devices.
+GPIO pins help in interfacing sensors and actuators.
+This experiment demonstrates basic embedded system functionality.
+
+

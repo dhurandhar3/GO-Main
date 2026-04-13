@@ -1,0 +1,145 @@
+Q1. A) Write a program in GO language to print Fibonacci series of n 
+terms.
+
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	var a, b, c int
+
+	fmt.Print("Enter number of terms: ")
+	fmt.Scan(&n)
+
+	a = 0
+	b = 1
+
+	fmt.Println("Fibonacci Series:")
+
+	for i := 1; i <= n; i++ {
+		fmt.Print(a, " ")
+		c = a + b
+		a = b
+		b = c
+	}
+}
+
+output
+Enter number of terms: 5
+Fibonacci Series:
+0 1 1 2 3
+
+B) Write a program in GO language to print file information.
+
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	var filename string
+
+	fmt.Print("Enter file name: ")
+	fmt.Scan(&filename)
+
+	file, err := os.Open(filename)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	defer file.Close()
+
+	info, err := file.Stat()
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	fmt.Println("File Name:", info.Name())
+	fmt.Println("Size:", info.Size())
+	fmt.Println("Permissions:", info.Mode())
+	fmt.Println("Last Modified:", info.ModTime())
+}
+
+folder structure
+myprogram/
+│
+├── main.go
+└── test.txt
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+Block Diagram (write like this):
+IR Sensor (Input) → Arduino Uno (Controller) → Buzzer (Output)
+
+Pin Connections (Pin diagram in words):
+IR Sensor:
+VCC → 5V (Arduino)
+GND → GND (Arduino)
+OUT → Digital Pin 2
+Buzzer:
+Positive (+) → Pin 8
+Negative (–) → GND
+Working:
+IR sensor detects object and gives digital signal.
+Arduino reads this signal.
+If object is detected → buzzer turns ON.
+If no object → buzzer remains OFF.
+
+Q2 (b) Program to Turn ON/OFF Buzzer
+(Arduino C Code)
+
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // OFF
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)   # ON
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)  # OFF
+    time.sleep(1)
+
+Q2 (c) Observations (Input & Output)
+IR sensor gives HIGH signal when object is detected.
+IR sensor gives LOW signal when no object is present.
+Buzzer produces sound when input signal is HIGH.
+Buzzer stops when signal is LOW.
+System responds immediately to input changes.
+Q2 (d) Result and Conclusion
+Result:
+The buzzer was successfully turned ON and OFF using Arduino/Raspberry Pi.
+Conclusion:
+Microcontroller can interface with input and output devices easily.
+Digital pins are used to control devices like buzzer.
+This experiment demonstrates basic embedded system and IoT concept.

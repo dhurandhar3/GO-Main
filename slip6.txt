@@ -1,0 +1,201 @@
+Q1. A) Write a program in GO language to accept two matrices and 
+display its multiplication 
+
+package main
+
+import "fmt"
+
+func main() {
+	var r1, c1, r2, c2 int
+
+	fmt.Print("Enter rows and columns of first matrix: ")
+	fmt.Scan(&r1, &c1)
+
+	fmt.Print("Enter rows and columns of second matrix: ")
+	fmt.Scan(&r2, &c2)
+
+	if c1 != r2 {
+		fmt.Println("Matrix multiplication not possible")
+		return
+	}
+
+	var a [10][10]int
+	var b [10][10]int
+	var result [10][10]int
+
+	fmt.Println("Enter elements of first matrix:")
+	for i := 0; i < r1; i++ {
+		for j := 0; j < c1; j++ {
+			fmt.Scan(&a[i][j])
+		}
+	}
+
+	fmt.Println("Enter elements of second matrix:")
+	for i := 0; i < r2; i++ {
+		for j := 0; j < c2; j++ {
+			fmt.Scan(&b[i][j])
+		}
+	}
+
+	for i := 0; i < r1; i++ {
+		for j := 0; j < c2; j++ {
+			result[i][j] = 0
+			for k := 0; k < c1; k++ {
+				result[i][j] += a[i][k] * b[k][j]
+			}
+		}
+	}
+
+	fmt.Println("Multiplication of matrices:")
+	for i := 0; i < r1; i++ {
+		for j := 0; j < c2; j++ {
+			fmt.Print(result[i][j], " ")
+		}
+		fmt.Println()
+	}
+}
+
+output
+Enter rows and columns of first matrix: 2 2
+Enter rows and columns of second matrix: 2 2
+Enter elements of first matrix:
+1 2
+3 4
+Enter elements of second matrix:
+5 6
+7 8
+Multiplication of matrices:
+19 22
+43 50
+
+B) Write a program in GO language to copy all elements of one array 
+into another using a method. 
+
+package main
+
+import "fmt"
+
+func copyArray(a []int, b []int, n int) {
+	for i := 0; i < n; i++ {
+		b[i] = a[i]
+	}
+}
+
+func main() {
+	var n int
+
+	fmt.Print("Enter number of elements: ")
+	fmt.Scan(&n)
+
+	a := make([]int, n)
+	b := make([]int, n)
+
+	fmt.Println("Enter elements of array:")
+	for i := 0; i < n; i++ {
+		fmt.Scan(&a[i])
+	}
+
+	copyArray(a, b, n)
+
+	fmt.Println("Copied array elements:")
+	for i := 0; i < n; i++ {
+		fmt.Print(b[i], " ")
+	}
+}
+
+output
+Enter number of elements: 5
+Enter elements of array:
+1 2 3 4 5
+Copied array elements:
+1 2 3 4 5
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+Block Diagram (write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → LED1 & LED2 (Output)
+
+Pin Connections (in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V
+GND → GND
+OUT → A0 (Analog Pin)
+LED1:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+LED2:
+Anode (+) → Pin 9 through resistor
+Cathode (–) → GND
+
+Working:
+Temperature sensor measures temperature and sends signal to Arduino.
+Arduino reads the input value.
+If temperature is high → LED1 ON, LED2 OFF.
+
+If temperature is normal → LED1 OFF, LED2 ON.
+Q2 (b) Program to Toggle Two LEDs
+(Arduino C/C++ Code)
+
+
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Code)
+
+
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+
+Q2 (c) Observations (Input & Output)
+Sensor provides input signal to Arduino.
+LEDs glow alternately during execution.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+Output changes according to program logic.
+Q2 (d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Arduino/Raspberry Pi can control multiple output devices.
+GPIO pins are used for interfacing input and output devices.
+This experiment demonstrates basic embedded system working.

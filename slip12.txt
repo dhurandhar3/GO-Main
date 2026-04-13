@@ -1,0 +1,158 @@
+Q1. A) Write a program in GO language to swap two numbers using call 
+by reference concept 
+
+
+package main
+import (
+	"fmt"
+)
+
+func swap(a *int, b *int) {
+	temp := *a
+	*a = *b
+	*b = temp
+}
+
+func main() {
+	var x, y int
+
+	fmt.Print("Enter first number: ")
+	fmt.Scan(&x)
+
+	fmt.Print("Enter second number: ")
+	fmt.Scan(&y)
+
+	swap(&x, &y)
+
+	fmt.Println("After swapping:")
+	fmt.Println("First number:", x)
+	fmt.Println("Second number:", y)
+}
+
+
+OR
+
+
+B) Write a program in GO language that creates a slice of integers, 
+checks numbers from the slice are even or odd and further sent to 
+respective go routines through channel and display values 
+received by goroutines. 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	nums := []int{10, 15, 22, 7, 8, 13}
+
+	evenCh := make(chan int)
+	oddCh := make(chan int)
+
+	go func() {
+		for _, v := range nums {
+			if v%2 == 0 {
+				evenCh <- v
+			}
+		}
+		close(evenCh)
+	}()
+
+	go func() {
+		for _, v := range nums {
+			if v%2 != 0 {
+				oddCh <- v
+			}
+		}
+		close(oddCh)
+	}()
+
+	fmt.Println("Even numbers:")
+	for v := range evenCh {
+		fmt.Println(v)
+	}
+
+	fmt.Println("Odd numbers:")
+	for v := range oddCh {
+		fmt.Println(v)
+	}
+}
+
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+
+(a) Block Diagram (Arduino Uno + IR Sensor + 2 LEDs)
+Explanation (Simple for exam):
+Arduino Uno is the main controller.
+IR Sensor detects object (input device).
+LED 1 & LED 2 are output devices.
+If object detected → LED1 ON, LED2 OFF
+If no object → LED1 OFF, LED2 ON
+
+(b) Program to Toggle Two LEDs
+(Arduino C Code)
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+(c) Observations (Write in points)
+LEDs glow alternately when program runs.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+IR sensor can be used to control LED behavior based on object detection.
+Output changes according to program logic.
+
+(d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Microcontroller can control multiple outputs easily.
+Digital output pins help in switching devices ON/OFF.
+This experiment demonstrates basic interfacing and control logic.

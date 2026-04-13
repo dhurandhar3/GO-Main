@@ -1,0 +1,172 @@
+Q1. A) Write a program in GO language to print sum of all even and odd 
+numbers separately between 1 to 100.
+
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var evenSum, oddSum int
+
+	for i := 1; i <= 100; i++ {
+		if i%2 == 0 {
+			evenSum += i
+		} else {
+			oddSum += i
+		}
+	}
+
+	fmt.Println("Sum of even numbers:", evenSum)
+	fmt.Println("Sum of odd numbers:", oddSum)
+}
+
+
+OR
+
+
+B) Write a function in GO language to find the square of a number 
+and write a benchmark for it. 
+
+
+main.go
+
+package main
+import (
+	"fmt"
+)
+
+func square(n int) int {
+	return n * n
+}
+
+func main() {
+	var num int
+
+	fmt.Print("Enter a number: ")
+	fmt.Scan(&num)
+
+	result := square(num)
+
+	fmt.Println("Square is:", result)
+}
+
+
+main_test.go (Benchmark)
+package main
+import "testing"
+
+func BenchmarkSquare(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		square(10)
+	}
+}
+
+For that diagram (function + benchmark), your file structure / paths should be like this:
+
+project-folder/
+│
+├── main.go
+└── main_test.go
+
+📂 File Paths:
+main.go → contains your square function + main program
+main_test.go → contains your benchmark function
+
+✅ Important Rules:
+Both files must be in same folder
+Package name must be same (package main)
+Benchmark file must end with _test.go
+
+▶️ Run:
+Go inside folder in terminal:
+
+cd project-folder
+go test -bench=.
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+Block Diagram (write like this):
+Temperature Sensor (Input) → Arduino Uno (Controller) → LED1 & LED2 (Output)
+
+Pin Connections (in words):
+Temperature Sensor (LM35/DHT11):
+VCC → 5V
+GND → GND
+OUT → A0 (Analog Pin)
+LED1:
+Anode (+) → Pin 8 through resistor
+Cathode (–) → GND
+LED2:
+Anode (+) → Pin 9 through resistor
+Cathode (–) → GND
+Working:
+Temperature sensor senses temperature and sends signal to Arduino.
+Arduino reads the input value.
+If temperature is high → LED1 ON, LED2 OFF.
+If temperature is normal → LED1 OFF, LED2 ON.
+Q2 (b) Program to Toggle Two LEDs
+(Arduino C/C++ Code)
+
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+(Python – Raspberry Pi Code)
+
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+Q2 (c) Observations (Input & Output)
+Sensor provides input signal to Arduino.
+LEDs glow alternately during execution.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+Output changes according to program logic.
+Q2 (d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Arduino/Raspberry Pi can interface with input and output devices.
+GPIO pins are used for controlling LEDs.
+This experiment demonstrates basic embedded system operation.

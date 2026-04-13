@@ -1,0 +1,172 @@
+Q1. A) Write a program in GO language to check whether the accepted 
+number is two digit or not. 
+
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var num int
+
+	fmt.Print("Enter a number: ")
+	fmt.Scan(&num)
+
+	if num >= 10 && num <= 99 || num <= -10 && num >= -99 {
+		fmt.Println("It is a two digit number")
+	} else {
+		fmt.Println("It is not a two digit number")
+	}
+}
+
+
+OR
+
+
+B)  Write a program in GO language to create a buffered channel, 
+store few values in it and find channel capacity and length. Read 
+values from channel and find modified length of a channel 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	ch := make(chan int, 5)
+
+	ch <- 10
+	ch <- 20
+	ch <- 30
+
+	fmt.Println("Capacity:", cap(ch))
+	fmt.Println("Length:", len(ch))
+
+	fmt.Println(<-ch)
+	fmt.Println(<-ch)
+
+	fmt.Println("Modified Length:", len(ch))
+}
+
+
+A2 (user defined)
+
+package main
+import (
+	"fmt"
+)
+
+func main() {
+	var n, val int
+
+	fmt.Print("Enter number of values: ")
+	fmt.Scan(&n)
+
+	ch := make(chan int, n)
+
+	for i := 0; i < n; i++ {
+		fmt.Print("Enter value: ")
+		fmt.Scan(&val)
+		ch <- val
+	}
+
+	fmt.Println("Capacity:", cap(ch))
+	fmt.Println("Length:", len(ch))
+
+	fmt.Print("How many values to read: ")
+	fmt.Scan(&n)
+
+	for i := 0; i < n; i++ {
+		fmt.Println(<-ch)
+	}
+
+	fmt.Println("Modified Length:", len(ch))
+}
+
+Example Run:
+Enter number of values: 3
+Enter value: 10
+Enter value: 20
+Enter value: 30
+Capacity: 3
+Length: 3
+How many values to read: 2
+10
+20
+Modified Length: 1
+
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to turn ON/OFF buzzer. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion 
+
+
+
+
+(a) Block Diagram (Arduino Uno + Temperature Sensor + Buzzer)
+
+Block Diagram Explanation (Simple words for exam):
+Arduino Uno acts as the main controller.
+Temperature Sensor (LM35) senses temperature and gives analog output.
+Buzzer acts as output device.
+When temperature exceeds threshold → buzzer turns ON.
+
+
+(b) Program to Turn ON/OFF Buzzer(Arduino C Code)
+int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(buzzer, HIGH); // ON
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);  // OFF
+  delay(1000);
+}
+
+
+(Python – Raspberry Pi Alternative)
+
+import RPi.GPIO as GPIO
+import time
+
+buzzer = 18
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(buzzer, GPIO.OUT)
+
+while True:
+    GPIO.output(buzzer, True)   # ON
+    time.sleep(1)
+
+    GPIO.output(buzzer, False)  # OFF
+    time.sleep(1)
+
+
+(c) Observations (Exam Writing Format)
+When circuit is powered ON, Arduino starts execution.
+Buzzer produces sound when signal is HIGH.
+Buzzer stops when signal is LOW.
+Output is continuous ON/OFF at fixed interval.
+Sensor can be used to control buzzer automatically.
+
+(d) Result and Conclusion
+Result:
+The buzzer was successfully turned ON and OFF using the program.
+Conclusion:
+Interfacing of Arduino with output devices is simple and effective.
+Digital signals can control hardware easily.
+This experiment helps in understanding basic IoT and embedded systems.

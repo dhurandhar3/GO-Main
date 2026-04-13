@@ -1,0 +1,190 @@
+Q1. A) Write a program in GO language to demonstrate function return 
+multiple values. 
+
+
+A1
+
+package main
+import (
+	"fmt"
+)
+
+func calculate(a int, b int) (int, int, int) {
+	sum := a + b
+	diff := a - b
+	prod := a * b
+	return sum, diff, prod
+}
+
+func main() {
+	x := 10
+	y := 5
+
+	s, d, p := calculate(x, y)
+
+	fmt.Println("Sum:", s)
+	fmt.Println("Difference:", d)
+	fmt.Println("Product:", p)
+}
+
+
+
+A2 
+
+package main
+import (
+	"fmt"
+)
+
+func calculate(a int, b int) (int, int, int) {
+	sum := a + b
+	diff := a - b
+	prod := a * b
+	return sum, diff, prod
+}
+
+func main() {
+	var x, y int
+
+	fmt.Print("Enter first number: ")
+	fmt.Scan(&x)
+
+	fmt.Print("Enter second number: ")
+	fmt.Scan(&y)
+
+	s, d, p := calculate(x, y)
+
+	fmt.Println("Sum:", s)
+	fmt.Println("Difference:", d)
+	fmt.Println("Product:", p)
+}
+
+
+
+OR
+
+
+B) Write a program in GO language to read XML file into structure 
+and display structure
+
+Step 1
+
+package main
+import (
+	"encoding/xml"
+	"fmt"
+	"os"
+)
+
+type Person struct {
+	Name string `xml:"name"`
+	Age  int    `xml:"age"`
+	City string `xml:"city"`
+}
+
+func main() {
+	file, _ := os.Open("data.xml")
+	defer file.Close()
+
+	var p Person
+
+	xml.NewDecoder(file).Decode(&p)
+
+	fmt.Println("Name:", p.Name)
+	fmt.Println("Age:", p.Age)
+	fmt.Println("City:", p.City)
+}
+
+
+Step 2
+<Person>
+	<name>Archit</name>
+	<age>20</age>
+	<city>Pune</city>
+</Person>
+
+
+
+Q2. a. Draw block diagram /pin diagram of Raspberry-Pi/ Beagle board 
+/Arduino Uno board interfacing with IR Sensor/Temperature 
+Sensor/Camera. 
+(Internal Examiner assign any one option for board and interface 
+device and respective interface programming option) 
+b. WAP in python/C++ language to toggle two LED’s. 
+c. Write down the observations on Input and Output 
+d. Write down the Result and Conclusion
+
+
+
+(a) Block Diagram / Pin Diagram (Arduino Uno + IR Sensor + 2 LEDs)
+Block Diagram (Write like this):
+IR Sensor (Input)  →  Arduino Uno (Controller)  →  LED1 & LED2 (Output)
+Pin Connections (Pin Diagram in words):
+IR Sensor VCC → 5V (Arduino)
+IR Sensor GND → GND (Arduino)
+IR Sensor OUT → Digital Pin 2
+LED1 (+) → Pin 8 through resistor
+LED1 (-) → GND
+LED2 (+) → Pin 9 through resistor
+LED2 (-) → GND
+Working:
+IR sensor detects object and sends signal to Arduino.
+Arduino processes input.
+According to input:
+Object detected → LED1 ON, LED2 OFF
+No object → LED1 OFF, LED2 ON
+
+(b) Program to Toggle Two LEDs
+(Arduino C Code)
+int led1 = 8;
+int led2 = 9;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, LOW);
+  delay(1000);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  delay(1000);
+}
+
+(Python – Raspberry Pi Alternative)
+import RPi.GPIO as GPIO
+import time
+
+led1 = 17
+led2 = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led1, GPIO.OUT)
+GPIO.setup(led2, GPIO.OUT)
+
+while True:
+    GPIO.output(led1, True)
+    GPIO.output(led2, False)
+    time.sleep(1)
+
+    GPIO.output(led1, False)
+    GPIO.output(led2, True)
+    time.sleep(1)
+
+(c) Observations
+LEDs glow alternately during execution.
+When LED1 is ON, LED2 is OFF.
+After delay, LED1 turns OFF and LED2 turns ON.
+Input from IR sensor can control LED behavior.
+Output changes as per program logic.
+
+(d) Result and Conclusion
+Result:
+Two LEDs were successfully toggled using the program.
+Conclusion:
+Arduino/Raspberry Pi can control multiple output devices.
+GPIO pins are used for interfacing input and output devices.
+This experiment helps understand basic embedded system working.
